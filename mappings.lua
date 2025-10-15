@@ -1,0 +1,71 @@
+require "nvchad.mappings"
+-- add yours here
+local map = vim.keymap.set
+-- map("n", ";", ":", { desc = "CMD enter command mode" })
+map("n", "<C-q>", ":q <CR>", { desc = "shortcut for exit" })
+map("i", "jk", "<ESC>")
+map({ "n", "i" }, "<C-s>", "<cmd>w<CR>", { desc = "Save file" })
+map("n", "<C-c>", "<cmd>%y+<CR>", { desc = "Copy file content" })
+map("n", "z-", "z^", { desc = "Remap z^ into z- to match z+" })
+map("n", "<Esc>", "<cmd>noh<CR>", { desc = "Clear search highlights" })
+map("n", "<leader>cs", "<cmd><CR>", { desc = "Clear statusline" })
+vim.cmd [[nnoremap <C-z> <nop>]] -- map didn't work here
+map("n", "<leader><F4>", "<cmd>stop<CR>", { desc = "Stop NVIM" })
+map("n", "<leader>cm", "<cmd>mes clear<CR>", { desc = "Clear messages" })
+-- https://github.com/neovim/neovim/issues/2048
+map("i", "<A-BS>", "<C-w>", { desc = "Remove word" })
+map("v", "y", "ygv<Esc>", { desc = "Yank preventing cursor from jumping back to where selection started" })
+map("n", "<leader>ol", function()
+  vim.ui.open(vim.fn.expand "%:p:h")
+end, { desc = "Open file location in file explorer" })
+-- Allow moving the cursor through wrapped lines with j, k, <Up> and <Down>
+map("n", "j", 'v:count || mode(1)[0:1] == "no" ? "j" : "gj"', { expr = true })
+map("n", "k", 'v:count || mode(1)[0:1] == "no" ? "k" : "gk"', { expr = true })
+map("n", "<Up>", 'v:count || mode(1)[0:1] == "no" ? "k" : "gk"', { expr = true })
+map("n", "<Down>", 'v:count || mode(1)[0:1] == "no" ? "j" : "gj"', { expr = true })
+-- Buffer motions
+-- map("i", "<C-b>", "<ESC>^i", { desc = "Go to beginning of line" })
+-- map("i", "<C-e>", "<End>", { desc = "Go to end of line" })
+-- map("i", "<C-A-h>", "<Left>", { desc = "Go to left" })
+-- map("i", "<C-A-l>", "<Right>", { desc = "Go to right" })
+-- map("i", "<C-A-j>", "<Down>", { desc = "Go down" })
+-- map("i", "<C-A-k>", "<Up>", { desc = "Go up" })
+-- map("n", "<leader>gm", "<cmd>exe 'normal! ' . line('$')/2 . 'G'<CR>", { desc = "Go to middle of the file" })
+-- Move lines up/down
+map("n", "<A-Down>", ":m .+1<CR>", { desc = "Move line down" })
+map("n", "<A-j>", ":m .+1<CR>", { desc = "Move line down" })
+map("n", "<A-Up>", ":m .-2<CR>", { desc = "Move line up" })
+map("n", "<A-k>", ":m .-2<CR>", { desc = "Move line up" })
+map("i", "<A-Down>", "<Esc>:m .+1<CR>==gi", { desc = "Move line down" })
+map("i", "<A-j>", "<Esc>:m .+1<CR>==gi", { desc = "Move line down" })
+map("i", "<A-Up>", "<Esc>:m .-2<CR>==gi", { desc = "Move line up" })
+map("i", "<A-k>", "<Esc>:m .-2<CR>==gi", { desc = "Move line up" })
+map("v", "<A-Down>", ":m '>+1<CR>gv=gv", { desc = "Move line down" })
+map("v", "<A-j>", ":m '>+1<CR>gv=gv", { desc = "Move line down" })
+map("v", "<A-Up>", ":m '<-2<CR>gv=gv", { desc = "Move line up" })
+map("v", "<A-k>", ":m '<-2<CR>gv=gv", { desc = "Move line up" })
+
+-- Switch buffers
+map("n", "<C-h>", "<C-w>h", { desc = "Buffer switch left" })
+map("n", "<C-l>", "<C-w>l", { desc = "Buffer switch right" })
+map("n", "<C-j>", "<C-w>j", { desc = "Buffer switch down" })
+map("n", "<C-k>", "<C-w>k", { desc = "Buffer switch up" })
+-- Pounce mappings
+map("n", "s", function() require'pounce'.pounce { } end)
+map("n", "S", function() require'pounce'.pounce { do_repeat = true } end)
+map("x", "s", function() require'pounce'.pounce { } end)
+map("o", "gs", function() require'pounce'.pounce { } end)
+map("n", "S", function() require'pounce'.pounce { input = {reg="/"} } end)
+--- Tabufline (cycle through buffers with shift)
+local tabufline = require "nvchad.tabufline"
+map("n", "<S-k>", function()
+  tabufline.next()
+end, { desc = "Buffer go to next" })
+map("n", "<S-j>", function()
+  tabufline.prev()
+end, { desc = "Buffer go to prev" })
+-- Resize with arrows
+vim.keymap.set("n", "<leader>rhd", ":resize -5<CR>", {})
+vim.keymap.set("n", "<leader>rhu", ":resize +5<CR>", {})
+vim.keymap.set("n", "<leader>rvd", ":vertical resize -5<CR>", {})
+vim.keymap.set("n", "<leader>rvu", ":vertical resize +5<CR>", {})
